@@ -1,0 +1,51 @@
+/* ── Jokes Page ───────────────────────────────────────────── */
+.jokes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.joke-card {
+  background: rgba(30, 30, 40, 0.6);
+  border: 1px solid rgba(139, 92, 246, 0.1);
+  border-radius: 16px;
+  padding: 1.5rem 1.75rem;
+  position: relative;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.joke-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(139, 92, 246, 0.1);
+}
+
+.joke-number {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #8b5cf6;
+  letter-spacing: 0.04em;
+}
+
+.joke-content {
+  margin: 0.5rem 0 0;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #e4e4e7;
+}
+
+.joke-categories {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+}
+
+.joke-cat-tag {
+  font-size: 0.7rem;
+  color: #c4b5fd;
+  background: rgba(139, 92, 246, 0.12);
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-weight: 500;
+}

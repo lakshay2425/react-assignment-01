@@ -1,0 +1,57 @@
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+.book-card {
+  background: rgba(30,30,40,0.6);
+  border: 1px solid rgba(139,92,246,0.1);
+  border-radius: 16px;
+  display: flex;
+  gap: 1.25rem;
+  padding: 1.25rem;
+  transition: transform .25s, box-shadow .25s;
+}
+.book-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(139,92,246,0.1);
+}
+.book-cover-wrap {
+  flex-shrink: 0;
+  width: 100px;
+  height: 150px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: rgba(0,0,0,0.3);
+}
+.book-cover { width: 100%; height: 100%; object-fit: cover; }
+.book-cover-placeholder {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.5rem;
+  background: rgba(139,92,246,0.08);
+}
+.book-body { display: flex; flex-direction: column; gap: .35rem; min-width: 0; }
+.book-title { margin: 0; font-size: 1rem; font-weight: 600; color: #f4f4f5; }
+.book-subtitle { margin: 0; font-size: .82rem; color: #a1a1aa; font-style: italic; }
+.book-authors { margin: 0; font-size: .82rem; color: #8b5cf6; font-weight: 500; }
+.book-desc {
+  margin: 0; font-size: .78rem; color: #a1a1aa;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+  overflow: hidden; line-height: 1.5;
+}
+.book-meta { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .25rem; }
+.book-meta span { font-size: .72rem; padding: 2px 8px; border-radius: 10px; font-weight: 500; }
+.book-pages { color: #a1a1aa; background: rgba(161,161,170,0.1); }
+.book-rating { color: #facc15; background: rgba(250,204,21,0.1); }
+.book-category { color: #c4b5fd; background: rgba(139,92,246,0.12); }
+.book-price { font-size: 1.05rem; font-weight: 700; color: #a78bfa; margin-top: .25rem; }
+.book-actions { display: flex; gap: .5rem; margin-top: auto; padding-top: .5rem; }
+.book-link {
+  font-size: .78rem; font-weight: 600; text-decoration: none;
+  padding: 5px 14px; border-radius: 8px; color: #c4b5fd;
+  border: 1px solid rgba(139,92,246,0.25); transition: all .2s;
+}
+.book-link:hover { background: rgba(139,92,246,0.15); color: #e4e4e7; }
+.book-link.primary { background: rgba(139,92,246,0.2); border-color: rgba(139,92,246,0.4); color: #e4e4e7; }
+.book-link.primary:hover { background: rgba(139,92,246,0.35); }
