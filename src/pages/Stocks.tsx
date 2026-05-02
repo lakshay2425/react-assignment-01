@@ -4,10 +4,10 @@ import Loader from "../components/Loader";
 import ErrorMessage from "../components/ErrorMessage";
 import "./Stocks.css";
 
-const API_URL = "https://api.freeapi.app/api/v1/public/stocks?page=1&limit=2";
+const API_PATH = "/public/stocks?page=1&limit=2";
 
 export default function Stocks() {
-  const { data: stocks, loading, error } = useFetch<Stock>(API_URL);
+  const { data: stocks, loading, error } = useFetch<Stock>(API_PATH);
 
   if (loading) return <Loader />;
   if (error) return <ErrorMessage message={error} />;

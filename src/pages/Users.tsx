@@ -4,11 +4,10 @@ import Loader from "../components/Loader";
 import ErrorMessage from "../components/ErrorMessage";
 import "./Users.css";
 
-const API_URL =
-  "https://api.freeapi.app/api/v1/public/randomusers?page=1&limit=10";
+const API_PATH = "/public/randomusers?page=1&limit=10";
 
 export default function Users() {
-  const { data: users, loading, error } = useFetch<RandomUser>(API_URL);
+  const { data: users, loading, error } = useFetch<RandomUser>(API_PATH);
 
   if (loading) return <Loader />;
   if (error) return <ErrorMessage message={error} />;

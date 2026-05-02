@@ -4,11 +4,10 @@ import Loader from "../components/Loader";
 import ErrorMessage from "../components/ErrorMessage";
 import "./Products.css";
 
-const API_URL =
-  "https://api.freeapi.app/api/v1/public/randomproducts?page=1&limit=10";
+const API_PATH = "/public/randomproducts?page=1&limit=10";
 
 export default function Products() {
-  const { data: products, loading, error } = useFetch<Product>(API_URL);
+  const { data: products, loading, error } = useFetch<Product>(API_PATH);
 
   if (loading) return <Loader />;
   if (error) return <ErrorMessage message={error} />;

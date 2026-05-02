@@ -1,20 +1,11 @@
 import { useState, useEffect, useCallback } from "react";
 import axios from "axios";
+import api, { TOKEN_KEY } from "../api/axiosInstance";
 import type { AuthUser, RegisterPayload, LoginPayload } from "../types";
-
-const BASE = "https://api.freeapi.app/api/v1/users";
-const TOKEN_KEY = "freeapi_access_token";
 
 interface AuthResult {
   success: boolean;
   error: string;
-}
-
-/**
- * Retrieves the stored access token from localStorage.
- */
-function getToken(): string | null {
-  return localStorage.getItem(TOKEN_KEY);
 }
 
 export function useAuth() {
@@ -24,18 +15,14 @@ export function useAuth() {
   // Fetch current user on mount (only if a token exists)
   useEffect(() => {
     const controller = new AbortController();
-    const token = getToken();
+    const token = localStorage.getItem(TOKEN_KEY);
 
     if (!token) return;
 
     const fetchUser = async () => {
       try {
-        const { data } = await axios.get(`${BASE}/current-user`, {
+        const { data } = await api.get("/users/current-user", {
           signal: controller.signal,
-          headers: {
-            accept: "application/json",
-            Authorization: `Bearer ${token}`,
-          },
         });
         if (data?.data) {
           setUser(data.data);
@@ -54,12 +41,7 @@ export function useAuth() {
     async (payload: RegisterPayload): Promise<AuthResult> => {
       setLoading(true);
       try {
-        await axios.post(`${BASE}/register`, payload, {
-          headers: {
-            accept: "application/json",
-            "content-type": "application/json",
-          },
-        });
+        await api.post("/users/register", payload);
         return { success: true, error: "" };
       } catch (err: unknown) {
         let message = "Registration failed. Please try again.";
@@ -87,12 +69,7 @@ export function useAuth() {
     async (payload: LoginPayload): Promise<AuthResult> => {
       setLoading(true);
       try {
-        const { data } = await axios.post(`${BASE}/login`, payload, {
-          headers: {
-            accept: "application/json",
-            "content-type": "application/json",
-          },
-        });
+        const { data } = await api.post("/users/login", payload);
 
         // Store the access token from the response
         const accessToken = data?.data?.accessToken;

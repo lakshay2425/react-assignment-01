@@ -4,10 +4,10 @@ import Loader from "../components/Loader";
 import ErrorMessage from "../components/ErrorMessage";
 import "./Books.css";
 
-const API_URL = "https://api.freeapi.app/api/v1/public/books?page=1&limit=10";
+const API_PATH = "/public/books?page=1&limit=10";
 
 export default function Books() {
-  const { data: books, loading, error } = useFetch<Book>(API_URL);
+  const { data: books, loading, error } = useFetch<Book>(API_PATH);
 
   if (loading) return <Loader />;
   if (error) return <ErrorMessage message={error} />;

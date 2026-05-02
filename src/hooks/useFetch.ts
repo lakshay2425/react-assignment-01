@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
+import api from "../api/axiosInstance";
 import type { ApiResponse } from "../types";
 
 interface UseFetchResult<T> {
@@ -11,8 +12,10 @@ interface UseFetchResult<T> {
 /**
  * Custom hook to fetch paginated data from the FreeAPI.
  * Implements AbortController for cleanup in useEffect.
+ *
+ * @param path — API path relative to the baseURL, e.g. "/public/randomproducts?page=1&limit=10"
  */
-export function useFetch<T>(url: string): UseFetchResult<T> {
+export function useFetch<T>(path: string): UseFetchResult<T> {
   const [data, setData] = useState<T[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
@@ -25,7 +28,7 @@ export function useFetch<T>(url: string): UseFetchResult<T> {
       setError(null);
 
       try {
-        const response = await axios.get<ApiResponse<T>>(url, {
+        const response = await api.get<ApiResponse<T>>(path, {
           signal: controller.signal,
         });
 
@@ -45,11 +48,11 @@ export function useFetch<T>(url: string): UseFetchResult<T> {
 
     fetchData();
 
-    // Cleanup — abort the request when the component unmounts or url changes
+    // Cleanup — abort the request when the component unmounts or path changes
     return () => {
       controller.abort();
     };
-  }, [url]);
+  }, [path]);
 
   return { data, loading, error };
 }

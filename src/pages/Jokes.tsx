@@ -4,11 +4,10 @@ import Loader from "../components/Loader";
 import ErrorMessage from "../components/ErrorMessage";
 import "./Jokes.css";
 
-const API_URL =
-  "https://api.freeapi.app/api/v1/public/randomjokes?limit=10&page=1";
+const API_PATH = "/public/randomjokes?limit=10&page=1";
 
 export default function Jokes() {
-  const { data: jokes, loading, error } = useFetch<Joke>(API_URL);
+  const { data: jokes, loading, error } = useFetch<Joke>(API_PATH);
 
   if (loading) return <Loader />;
   if (error) return <ErrorMessage message={error} />;
