@@ -12,22 +12,17 @@ COPY . .
 RUN npm run build
 
 # ── Stage 2: Serve ─────────────────────────────────────────
-FROM nginx:1.27-alpine AS production
+FROM node:22-alpine AS production
 
-# Copy the built static files from the builder stage
-COPY --from=builder /app/dist /usr/share/nginx/html
+WORKDIR /app
 
-# SPA fallback — redirect all routes to index.html
-RUN printf 'server {\n\
-  listen 80;\n\
-  server_name _;\n\
-  root /usr/share/nginx/html;\n\
-  index index.html;\n\
-  location / {\n\
-    try_files $uri $uri/ /index.html;\n\
-  }\n\
-}\n' > /etc/nginx/conf.d/default.conf
+# Install a lightweight static file server
+RUN npm i -g serve
 
-EXPOSE 80
+# Copy only the built static files from the builder stage
+COPY --from=builder /app/dist ./dist
 
-CMD ["nginx", "-g", "daemon off;"]
+EXPOSE 3000
+
+# --single enables SPA fallback (all routes → index.html)
+CMD ["serve", "--single", "--listen", "3000", "dist"]
