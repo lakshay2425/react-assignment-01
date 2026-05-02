@@ -20,7 +20,11 @@ export default function Profile() {
           {user ? (
             <div className="profile-details">
               {user.avatar?.url && (
-                <img src={user.avatar.url} alt="Avatar" className="profile-avatar" />
+                <img
+                  src={user.avatar.url}
+                  alt="Avatar"
+                  className="profile-avatar"
+                />
               )}
               <div className="profile-info-grid">
                 <div className="profile-item">

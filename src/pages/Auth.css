@@ -7,7 +7,7 @@
 
 .auth-card {
   background: rgba(30, 30, 40, 0.6);
-  border: 1px solid rgba(139, 92, 246, 0.12);
+  border: 1px solid rgba(249, 115, 22, 0.12);
   border-radius: 20px;
   padding: 2.5rem;
   width: 100%;
@@ -59,9 +59,9 @@
 }
 
 .auth-alert.info {
-  background: rgba(139, 92, 246, 0.08);
-  border: 1px solid rgba(139, 92, 246, 0.2);
-  color: #c4b5fd;
+  background: rgba(249, 115, 22, 0.08);
+  border: 1px solid rgba(249, 115, 22, 0.2);
+  color: #fdba74;
 }
 
 /* Form */
@@ -88,7 +88,7 @@
 .form-group input,
 .form-group select {
   background: rgba(0, 0, 0, 0.25);
-  border: 1px solid rgba(139, 92, 246, 0.15);
+  border: 1px solid rgba(249, 115, 22, 0.15);
   border-radius: 10px;
   padding: 0.7rem 1rem;
   color: #e4e4e7;
@@ -104,13 +104,13 @@
 
 .form-group input:focus,
 .form-group select:focus {
-  border-color: rgba(139, 92, 246, 0.5);
+  border-color: rgba(249, 115, 22, 0.5);
 }
 
 .auth-btn {
   margin-top: 0.5rem;
   padding: 0.75rem;
-  background: linear-gradient(135deg, #8b5cf6, #6366f1);
+  background: linear-gradient(135deg, #f97316, #ea580c);
   color: #fff;
   border: none;
   border-radius: 10px;
@@ -140,7 +140,7 @@
   width: 80px;
   height: 80px;
   border-radius: 50%;
-  border: 3px solid rgba(139, 92, 246, 0.4);
+  border: 3px solid rgba(249, 115, 22, 0.4);
   margin: 0 auto 1rem;
   display: block;
 }
@@ -160,7 +160,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 0.6rem 0;
-  border-bottom: 1px solid rgba(139, 92, 246, 0.06);
+  border-bottom: 1px solid rgba(249, 115, 22, 0.06);
 }
 
 .profile-label {
@@ -178,9 +178,26 @@
 }
 
 .profile-value.badge {
-  background: rgba(139, 92, 246, 0.15);
-  color: #c4b5fd;
+  background: rgba(249, 115, 22, 0.15);
+  color: #fdba74;
   padding: 2px 10px;
   border-radius: 12px;
   font-size: 0.78rem;
+}
+
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 1.75rem 1.25rem;
+    border-radius: 16px;
+  }
+
+  .auth-header h1 {
+    font-size: 1.3rem;
+  }
+
+  .profile-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
 }

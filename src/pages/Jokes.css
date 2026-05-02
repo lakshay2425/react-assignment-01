@@ -9,7 +9,7 @@
 
 .joke-card {
   background: rgba(30, 30, 40, 0.6);
-  border: 1px solid rgba(139, 92, 246, 0.1);
+  border: 1px solid rgba(249, 115, 22, 0.1);
   border-radius: 16px;
   padding: 1.5rem 1.75rem;
   position: relative;
@@ -18,13 +18,13 @@
 
 .joke-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(139, 92, 246, 0.1);
+  box-shadow: 0 8px 24px rgba(249, 115, 22, 0.1);
 }
 
 .joke-number {
   font-size: 0.75rem;
   font-weight: 700;
-  color: #8b5cf6;
+  color: #f97316;
   letter-spacing: 0.04em;
 }
 
@@ -39,13 +39,20 @@
   display: flex;
   gap: 0.4rem;
   margin-top: 0.75rem;
+  flex-wrap: wrap;
 }
 
 .joke-cat-tag {
   font-size: 0.7rem;
-  color: #c4b5fd;
-  background: rgba(139, 92, 246, 0.12);
+  color: #fdba74;
+  background: rgba(249, 115, 22, 0.12);
   padding: 3px 10px;
   border-radius: 12px;
   font-weight: 500;
+}
+
+@media (max-width: 480px) {
+  .joke-card {
+    padding: 1.25rem;
+  }
 }

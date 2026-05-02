@@ -1,23 +1,42 @@
 import { useState } from "react";
 import { useAuth } from "../hooks/useAuth";
+import ToastContainer, { useToast } from "../components/Toast";
 import "./Auth.css";
 
 export default function Login() {
-  const { login, loading, error, success, clearMessages } = useAuth();
+  const { login, loading } = useAuth();
+  const { toasts, addToast, removeToast } = useToast();
   const [form, setForm] = useState({ username: "", password: "" });
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    clearMessages();
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    login(form);
+
+    // Client-side validation
+    if (form.username.trim().length < 3) {
+      addToast("Username must be at least 3 characters", "error");
+      return;
+    }
+    if (form.password.length < 6) {
+      addToast("Password must be at least 6 characters", "error");
+      return;
+    }
+
+    const result = await login(form);
+    if (result.success) {
+      addToast("Login successful! Welcome back.", "success");
+    } else {
+      addToast(result.error, "error");
+    }
   };
 
   return (
     <section className="page-section">
+      <ToastContainer toasts={toasts} removeToast={removeToast} />
+
       <div className="auth-container">
         <div className="auth-card">
           <div className="auth-header">
@@ -25,9 +44,6 @@ export default function Login() {
             <h1>Welcome Back</h1>
             <p>Log in to your account</p>
           </div>
-
-          {error && <div className="auth-alert error">{error}</div>}
-          {success && <div className="auth-alert success">{success}</div>}
 
           <form onSubmit={handleSubmit} className="auth-form">
             <div className="form-group">

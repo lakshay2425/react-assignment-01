@@ -7,7 +7,7 @@
 
 .product-card {
   background: rgba(30, 30, 40, 0.6);
-  border: 1px solid rgba(139, 92, 246, 0.1);
+  border: 1px solid rgba(249, 115, 22, 0.1);
   border-radius: 16px;
   overflow: hidden;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
@@ -15,7 +15,7 @@
 
 .product-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 32px rgba(139, 92, 246, 0.12);
+  box-shadow: 0 12px 32px rgba(249, 115, 22, 0.12);
 }
 
 .product-img-wrap {
@@ -40,7 +40,7 @@
   position: absolute;
   top: 12px;
   left: 12px;
-  background: rgba(139, 92, 246, 0.85);
+  background: rgba(249, 115, 22, 0.85);
   color: #fff;
   font-size: 0.7rem;
   font-weight: 600;
@@ -92,7 +92,7 @@
 .product-price {
   font-size: 1.2rem;
   font-weight: 700;
-  color: #a78bfa;
+  color: #fb923c;
 }
 
 .product-discount {
@@ -132,4 +132,10 @@
 
 .product-stock.low {
   color: #fb923c;
+}
+
+@media (max-width: 640px) {
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
 }
