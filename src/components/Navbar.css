@@ -31,8 +31,11 @@
   flex-shrink: 0;
 }
 
-.brand-icon {
-  font-size: 1.4rem;
+.brand-logo {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  border-radius: 6px;
 }
 
 .brand-accent {

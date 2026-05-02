@@ -20,7 +20,7 @@ export default function Navbar() {
     <nav className="navbar">
       <div className="navbar-inner">
         <NavLink to="/" className="navbar-brand">
-          <span className="brand-icon">⚡</span>
+          <img src="/logo.png" alt="FreeAPI Explorer" className="brand-logo" />
           FreeAPI <span className="brand-accent">Explorer</span>
         </NavLink>
 
