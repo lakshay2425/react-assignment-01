@@ -1,45 +1,32 @@
-import { useState } from "react";
+import { useForm, type SubmitHandler } from "react-hook-form";
 import { useAuth } from "../hooks/useAuth";
 import ToastContainer, { useToast } from "../components/Toast";
+import type { RegisterPayload } from "../types";
 import "./Auth.css";
 
 export default function Register() {
-  const { register, loading } = useAuth();
+  const { register: registerAuth, loading } = useAuth();
   const { toasts, addToast, removeToast } = useToast();
-  const [form, setForm] = useState({
-    username: "",
-    email: "",
-    password: "",
-    role: "ADMIN",
+  
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm<RegisterPayload>({
+    defaultValues: {
+      username: "",
+      email: "",
+      password: "",
+      role: "ADMIN",
+    },
   });
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
-  ) => {
-    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-
-    // Client-side validation
-    if (form.username.trim().length < 3) {
-      addToast("Username must be at least 3 characters", "error");
-      return;
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
-      addToast("Please enter a valid email address", "error");
-      return;
-    }
-    if (form.password.length < 6) {
-      addToast("Password must be at least 6 characters", "error");
-      return;
-    }
-
-    const result = await register(form);
+  const onSubmit: SubmitHandler<RegisterPayload> = async (data) => {
+    const result = await registerAuth(data);
     if (result.success) {
       addToast("Registration successful! You can now log in.", "success");
-      setForm({ username: "", email: "", password: "", role: "ADMIN" });
+      reset();
     } else {
       addToast(result.error, "error");
     }
@@ -57,57 +44,76 @@ export default function Register() {
             <p>Sign up to get started</p>
           </div>
 
-          <form onSubmit={handleSubmit} className="auth-form">
+          <form onSubmit={handleSubmit(onSubmit)} className="auth-form">
             <div className="form-group">
               <label htmlFor="reg-username">Username</label>
               <input
                 id="reg-username"
-                name="username"
                 type="text"
-                value={form.username}
-                onChange={handleChange}
                 placeholder="doejohn"
-                required
+                {...register("username", {
+                  required: "Username is required",
+                  minLength: {
+                    value: 3,
+                    message: "Username must be at least 3 characters",
+                  },
+                })}
               />
+              {errors.username && (
+                <span className="error-text">{errors.username.message}</span>
+              )}
             </div>
 
             <div className="form-group">
               <label htmlFor="reg-email">Email</label>
               <input
                 id="reg-email"
-                name="email"
                 type="email"
-                value={form.email}
-                onChange={handleChange}
                 placeholder="user@example.com"
-                required
+                {...register("email", {
+                  required: "Email is required",
+                  pattern: {
+                    value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                    message: "Please enter a valid email address",
+                  },
+                })}
               />
+              {errors.email && (
+                <span className="error-text">{errors.email.message}</span>
+              )}
             </div>
 
             <div className="form-group">
               <label htmlFor="reg-password">Password</label>
               <input
                 id="reg-password"
-                name="password"
                 type="password"
-                value={form.password}
-                onChange={handleChange}
                 placeholder="••••••••"
-                required
+                {...register("password", {
+                  required: "Password is required",
+                  minLength: {
+                    value: 6,
+                    message: "Password must be at least 6 characters",
+                  },
+                })}
               />
+              {errors.password && (
+                <span className="error-text">{errors.password.message}</span>
+              )}
             </div>
 
             <div className="form-group">
               <label htmlFor="reg-role">Role</label>
               <select
                 id="reg-role"
-                name="role"
-                value={form.role}
-                onChange={handleChange}
+                {...register("role", { required: "Role is required" })}
               >
                 <option value="ADMIN">Admin</option>
                 <option value="USER">User</option>
               </select>
+              {errors.role && (
+                <span className="error-text">{errors.role.message}</span>
+              )}
             </div>
 
             <button type="submit" className="auth-btn" disabled={loading}>

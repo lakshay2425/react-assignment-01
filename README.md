@@ -10,6 +10,7 @@ A modern React + TypeScript single-page application that fetches and displays da
 - **3 Auth Pages** — Register, Login, and Profile (view logged-in user)
 - **Lazy Loading** via `React.lazy()` + `Suspense` — only the Products page is eagerly loaded; all other pages are code-split into separate chunks and downloaded on demand
 - **AbortController** cleanup in every `useEffect` to prevent memory leaks and race conditions
+- **React Hook Form** for efficient, declarative form validation on the Register page
 - **Toast Notifications** for form validation and API error feedback
 - **Shared Axios Instance** with auto-attached Bearer token interceptor
 - **Responsive Navbar** with mobile hamburger menu and glassmorphism styling
@@ -126,6 +127,7 @@ The app will be available at `http://<your-server-ip>:3000`.
 | --------- | ------------------------- |
 | Framework | React 19 + TypeScript     |
 | Bundler   | Vite 8                    |
+| Forms     | React Hook Form           |
 | HTTP      | Axios                     |
 | Routing   | React Router DOM v7       |
 | Styling   | Vanilla CSS (dark theme)  |

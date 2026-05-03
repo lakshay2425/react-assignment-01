@@ -107,6 +107,13 @@
   border-color: rgba(249, 115, 22, 0.5);
 }
 
+.error-text {
+  color: #ef4444;
+  font-size: 0.75rem;
+  margin-top: 0.2rem;
+  font-weight: 500;
+}
+
 .auth-btn {
   margin-top: 0.5rem;
   padding: 0.75rem;
