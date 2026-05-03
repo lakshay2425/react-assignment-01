@@ -1,0 +1,77 @@
+/* ── Quotes Page ──────────────────────────────────────────── */
+.quotes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.quote-card {
+  background: rgba(30, 30, 40, 0.6);
+  border: 1px solid rgba(249, 115, 22, 0.1);
+  border-left: 4px solid rgba(249, 115, 22, 0.5);
+  border-radius: 0 16px 16px 0;
+  padding: 1.5rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.quote-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(249, 115, 22, 0.1);
+}
+
+.quote-content {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: #e4e4e7;
+  font-style: italic;
+  position: relative;
+}
+
+.quote-mark {
+  font-size: 3rem;
+  line-height: 0;
+  position: absolute;
+  top: -0.1rem;
+  left: -0.6rem;
+  color: rgba(249, 115, 22, 0.2);
+  font-style: normal;
+  font-weight: 700;
+}
+
+.quote-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.quote-author {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #fb923c;
+}
+
+.quote-tags {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.quote-tag {
+  font-size: 0.68rem;
+  color: #fdba74;
+  background: rgba(249, 115, 22, 0.1);
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: 500;
+}
+
+@media (max-width: 640px) {
+  .quotes-grid {
+    grid-template-columns: 1fr;
+  }
+}

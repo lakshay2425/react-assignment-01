@@ -62,56 +62,89 @@ export interface Joke {
   content: string;
 }
 
-// ─── Books ──────────────────────────────────────────────────
-export interface Book {
-  id: number;
+
+// ─── YouTube Videos ─────────────────────────────────────────
+export interface YouTubeVideo {
   kind: string;
-  etag: string;
-  selfLink: string;
-  volumeInfo: {
-    title: string;
-    subtitle?: string;
-    authors?: string[];
-    publisher?: string;
-    publishedDate?: string;
-    description?: string;
-    pageCount?: number;
-    printType?: string;
-    categories?: string[];
-    averageRating?: number;
-    ratingsCount?: number;
-    maturityRating?: string;
-    imageLinks?: {
-      smallThumbnail?: string;
-      thumbnail?: string;
+  items: {
+    kind: string;
+    id: string;
+    snippet: {
+      publishedAt: string;
+      channelId: string;
+      title: string;
+      description: string;
+      thumbnails: {
+        default: { url: string; width: number; height: number };
+        medium: { url: string; width: number; height: number };
+        high: { url: string; width: number; height: number };
+        standard?: { url: string; width: number; height: number };
+        maxres?: { url: string; width: number; height: number };
+      };
+      channelTitle: string;
+      tags?: string[];
+      categoryId: string;
     };
-    previewLink?: string;
-    infoLink?: string;
-  };
-  saleInfo?: {
-    saleability?: string;
-    isEbook?: boolean;
-    listPrice?: { amount: number; currencyCode: string };
-    retailPrice?: { amount: number; currencyCode: string };
-    buyLink?: string;
+    contentDetails: {
+      duration: string;
+      dimension: string;
+      definition: string;
+    };
+    statistics: {
+      viewCount: string;
+      likeCount: string;
+      favoriteCount: string;
+      commentCount: string;
+    };
   };
 }
 
-// ─── Stocks ─────────────────────────────────────────────────
-export interface Stock {
-  Name: string;
-  Symbol: string;
-  ListingDate: string;
-  ISIN: string;
-  MarketCap: string;
-  CurrentPrice: string;
-  HighLow: string;
-  StockPE: string;
-  BookValue: string;
-  DividendYield: string;
-  ROCE: string;
-  ROE: string;
-  FaceValue: string;
+// ─── Quotes ─────────────────────────────────────────────────
+export interface Quote {
+  id: number;
+  author: string;
+  content: string;
+  tags: string[];
+  authorSlug: string;
+  length: number;
+}
+
+// ─── Cats ───────────────────────────────────────────────────
+export interface Cat {
+  id: number;
+  name: string;
+  origin: string;
+  temperament: string;
+  description: string;
+  life_span: string;
+  weight: { imperial: string; metric: string };
+  image: string;
+  wikipedia_url?: string;
+  adaptability: number;
+  affection_level: number;
+  child_friendly: number;
+  dog_friendly: number;
+  energy_level: number;
+  intelligence: number;
+  grooming: number;
+  health_issues: number;
+  shedding_level: number;
+  social_needs: number;
+}
+
+// ─── Meals ──────────────────────────────────────────────────
+export interface Meal {
+  id: number;
+  idMeal: string;
+  strMeal: string;
+  strCategory: string;
+  strArea: string;
+  strInstructions: string;
+  strMealThumb: string;
+  strTags: string | null;
+  strYoutube: string;
+  strSource: string | null;
+  [key: string]: string | number | null;
 }
 
 // ─── Auth ───────────────────────────────────────────────────
